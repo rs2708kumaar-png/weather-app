@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WeatherNow - Live Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="weather-container">
+
+        <!-- Header -->
+        <header class="header">
+            <h1>🌤 WeatherNow</h1>
+            <p>Your daily weather companion</p>
+        </header>
+
+
+        <!-- Search Section -->
+        <form class="search-section" id="searchForm">
+
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Enter city name..."
+                autocomplete="off"
+                aria-label="Search city"
+                required
+            >
+
+            <button type="submit" id="searchBtn">
+                Search
+            </button>
+
+        </form>
+
+
+        <!-- Error Message -->
+        <p id="errorMessage"
+           class="error-message"
+           role="alert"
+           aria-live="polite">
+        </p>
+
+
+        <!-- Loading Message -->
+        <p id="loadingMessage"
+           class="loading-message"
+           role="status"
+           aria-live="polite">
+            Loading weather...
+        </p>
+
+
+        <!-- Weather Dashboard -->
+        <section id="weatherDashboard" hidden>
+
+            <!-- Current Weather -->
+            <section class="current-weather">
+
+                <div class="location">
+                    <h2 id="cityName">City Name</h2>
+                    <p id="currentDate"></p>
+                </div>
+
+                <div class="weather-main">
+
+                    <img
+                        id="weatherIcon"
+                        src=""
+                        alt="Weather condition"
+                    >
+
+                    <div>
+                        <h1>
+                            <span id="temperature">--</span>°C
+                        </h1>
+
+                        <p id="weatherDescription">
+                            Weather condition
+                        </p>
+                    </div>
+
+                </div>
+
+                <p class="feels-like">
+                    Feels like
+                    <span id="feelsLike">--</span>°C
+                </p>
+
+            </section>
+
+
+            <!-- Weather Details -->
+            <section class="weather-details">
+
+                <div class="detail-card">
+                    <span>💧</span>
+                    <p>Humidity</p>
+                    <h3 id="humidity">--%</h3>
+                </div>
+
+                <div class="detail-card">
+                    <span>💨</span>
+                    <p>Wind Speed</p>
+                    <h3 id="windSpeed">-- km/h</h3>
+                </div>
+
+                <div class="detail-card">
+                    <span>🌡️</span>
+                    <p>Pressure</p>
+                    <h3 id="pressure">-- hPa</h3>
+                </div>
+
+                <div class="detail-card">
+                    <span>👁️</span>
+                    <p>Visibility</p>
+                    <h3 id="visibility">-- km</h3>
+                </div>
+
+            </section>
+
+
+            <!-- Five Day Forecast -->
+            <section class="forecast-section">
+
+                <h2>5-Day Weather Forecast</h2>
+
+                <div id="forecastContainer"
+                     class="forecast-container">
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- Initial Message -->
+        <p id="initialMessage" class="initial-message">
+            Search for a city to see its live weather.
+        </p>
+
+
+        <!-- Footer -->
+        <footer>
+            <p>Built with HTML, CSS & JavaScript ❤️</p>
+            <p>Weather data provided by OpenWeatherMap</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
